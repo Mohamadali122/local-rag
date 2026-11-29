@@ -1,0 +1,11 @@
+# Direct dependencies. requirements.txt is the pinned, resolved set used by the image.
+fastapi
+uvicorn
+httpx
+numpy
+faiss-cpu
+pypdfium2
+onnxruntime   # mLateOn reranker (CPU, int8 ONNX); no torch
+tokenizers
+openpyxl      # XLSX (read-only streaming); DOCX/PPTX are parsed with the stdlib + defusedxml
+defusedxml    # hardened XML parsing for untrusted Office files (openpyxl uses it automatically)

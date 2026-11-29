@@ -1,0 +1,11 @@
+# Keep the build context small and secret-free; the image copies only requirements.txt, backend/app and tests.
+.git
+.claude
+.playwright-mcp
+.env
+secrets
+data
+models
+bundle
+*.tar
+**/__pycache__

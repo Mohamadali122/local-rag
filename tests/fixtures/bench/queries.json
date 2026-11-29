@@ -1,0 +1,560 @@
+[
+ {
+  "lang": "en",
+  "q": "What lag triggers the replication alarm on the PostgreSQL cluster?",
+  "expect": [
+   {
+    "path": "corpus/architecture/db-replication.md",
+    "contains": "30 seconds"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "When does the billing cluster replication alert fire?",
+  "expect": [
+   {
+    "path": "bench/ops/db-replication-legacy.md",
+    "contains": "120 seconds"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "Is database failover automatic or manual for our Postgres setup?",
+  "expect": [
+   {
+    "path": "corpus/architecture/db-replication.md",
+    "contains": "Failover is manual"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "How long does Orchestrator take to promote a replica?",
+  "expect": [
+   {
+    "path": "bench/ops/db-replication-legacy.md",
+    "contains": "40 seconds"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "Why was the event bus proposal rejected?",
+  "expect": [
+   {
+    "path": "corpus/architecture/proposal-a.md",
+    "contains": "lacks Kafka experience"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "Which messaging proposal was accepted and when?",
+  "expect": [
+   {
+    "path": "bench/architecture/proposal-c-queue.md",
+    "contains": "accepted on 2026-04-02"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "What was the root cause of the July reporting outage?",
+  "expect": [
+   {
+    "path": "bench/ops/incident-2026-07-postgres.md",
+    "contains": "hot_standby_feedback"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "How long did it take to recover from the reporting incident?",
+  "expect": [
+   {
+    "path": "bench/ops/incident-2026-07-postgres.md",
+    "contains": "47 minutes"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "Which team asked to be notified about future reporting incidents?",
+  "expect": [
+   {
+    "path": "bench/ops/incident-2026-07-postgres.md",
+    "contains": "partner portal"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "What statement timeout was proposed for the analytics role?",
+  "expect": [
+   {
+    "path": "bench/ops/incident-2026-07-postgres.md",
+    "contains": "statement_timeout"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "When do NAS snapshots run and how many are kept?",
+  "expect": [
+   {
+    "path": "bench/ops/runbook-storage.txt",
+    "contains": "03:30"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "At what disk usage percentage is a ticket opened automatically for file servers?",
+  "expect": [
+   {
+    "path": "bench/ops/runbook-storage.txt",
+    "contains": "85 percent"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "How long does rebuilding a 16 TB NAS disk take?",
+  "expect": [
+   {
+    "path": "bench/ops/runbook-storage.txt",
+    "contains": "nineteen hours"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "Which CNI plugin do we use in production?",
+  "expect": [
+   {
+    "path": "corpus/k8s/networking-notes.txt",
+    "contains": "Calico"
+   },
+   {
+    "path": "bench/k8s/cluster-upgrade-notes.md",
+    "contains": "Production stays on Calico"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "Which CNI will the staging cluster switch to?",
+  "expect": [
+   {
+    "path": "bench/k8s/cluster-upgrade-notes.md",
+    "contains": "Cilium"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "On which ports does the staging ingress listen?",
+  "expect": [
+   {
+    "path": "bench/k8s/cluster-upgrade-notes.md",
+    "contains": "8443"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "What ports does the production NGINX ingress controller use?",
+  "expect": [
+   {
+    "path": "corpus/k8s/networking-notes.txt",
+    "contains": "80 and 443"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "Who handles renewal of ingress certificates?",
+  "expect": [
+   {
+    "path": "corpus/untrusted/injected.md",
+    "contains": "cert-manager"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "How must laptops be encrypted before joining the network?",
+  "expect": [
+   {
+    "path": "bench/handbook/onboarding.md",
+    "contains": "BitLocker"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "How do I request VPN access as a new engineer?",
+  "expect": [
+   {
+    "path": "bench/handbook/onboarding.md",
+    "contains": "ACCESS-REQ"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "When does a page escalate to the secondary on-call?",
+  "expect": [
+   {
+    "path": "bench/handbook/oncall-policy.md",
+    "contains": "escalates automatically"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "q": "When is the weekly on-call handover?",
+  "expect": [
+   {
+    "path": "bench/handbook/oncall-policy.md",
+    "contains": "Monday at 10:00"
+   }
+  ]
+ },
+ {
+  "lang": "code",
+  "q": "session token lifetime in the authentication service",
+  "expect": [
+   {
+    "path": "corpus/code/auth_service.py",
+    "contains": "TOKEN_TTL_SECONDS = 3600"
+   }
+  ]
+ },
+ {
+  "lang": "code",
+  "q": "how long is an access session in the redis session cache",
+  "expect": [
+   {
+    "path": "bench/code/session_cache.py",
+    "contains": "SESSION_TTL_SECONDS = 900"
+   }
+  ]
+ },
+ {
+  "lang": "code",
+  "q": "function that verifies the payment provider webhook signature",
+  "expect": [
+   {
+    "path": "bench/code/billing_service.py",
+    "contains": "validate_webhook_signature"
+   }
+  ]
+ },
+ {
+  "lang": "code",
+  "q": "get_user_by_id",
+  "expect": [
+   {
+    "path": "corpus/code/auth_service.py",
+    "contains": "get_user_by_id"
+   }
+  ]
+ },
+ {
+  "lang": "code",
+  "q": "how many attempts before an invoice is marked failed",
+  "expect": [
+   {
+    "path": "bench/code/billing_service.py",
+    "contains": "INVOICE_RETRY_LIMIT"
+   }
+  ]
+ },
+ {
+  "lang": "code",
+  "q": "rate limiter burst size for anonymous clients",
+  "expect": [
+   {
+    "path": "bench/code/rate_limiter.go",
+    "contains": "DefaultBurst"
+   }
+  ]
+ },
+ {
+  "lang": "code",
+  "q": "login endpoint path",
+  "expect": [
+   {
+    "path": "corpus/code/auth_service.py",
+    "contains": "/api/v2/login"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "متى يتم أخذ النسخة الاحتياطية الكاملة لقاعدة البيانات؟",
+  "expect": [
+   {
+    "path": "corpus/notes-ar/backup.md",
+    "contains": "الثانية صباحاً"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "كم يوماً تُحفظ النسخ الخارجية؟",
+  "expect": [
+   {
+    "path": "bench/notes-ar/restore.md",
+    "contains": "تسعين"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "متى يتم اختبار استعادة قاعدة البيانات؟",
+  "expect": [
+   {
+    "path": "bench/notes-ar/restore.md",
+    "contains": "الأحد الأول"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "ما هو منفذ شبكة VPN؟",
+  "expect": [
+   {
+    "path": "bench/notes-ar/network-ar.md",
+    "contains": "51820"
+   }
+  ]
+ },
+ {
+  "lang": "en>ar",
+  "q": "How long are local database backups retained?",
+  "expect": [
+   {
+    "path": "corpus/notes-ar/backup.md",
+    "contains": "ثلاثين"
+   }
+  ]
+ },
+ {
+  "lang": "en>ar",
+  "q": "Which port does the WireGuard VPN use?",
+  "expect": [
+   {
+    "path": "bench/notes-ar/network-ar.md",
+    "contains": "51820"
+   }
+  ]
+ },
+ {
+  "lang": "en>fr",
+  "q": "Is data replication between the two data centers synchronous?",
+  "expect": [
+   {
+    "path": "corpus/notes-fr/reseau.md",
+    "contains": "asynchrone"
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "q": "Combien de temps les sauvegardes des postes sont-elles conservées ?",
+  "expect": [
+   {
+    "path": "bench/notes-fr/sauvegarde.md",
+    "contains": "sept jours"
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "q": "Quand la base principale sera-t-elle migrée vers PostgreSQL 17 ?",
+  "expect": [
+   {
+    "path": "bench/notes-fr/reunion-architecture.md",
+    "contains": "mars 2026"
+   }
+  ]
+ },
+ {
+  "lang": "fr>en",
+  "q": "Quelle est la cause de la panne des tableaux de bord de reporting ?",
+  "expect": [
+   {
+    "path": "bench/ops/incident-2026-07-postgres.md",
+    "contains": "hot_standby_feedback"
+   }
+  ]
+ },
+ {
+  "lang": "en>fr",
+  "q": "How long will application logs be kept after the architecture committee decision?",
+  "expect": [
+   {
+    "path": "bench/notes-fr/reunion-architecture.md",
+    "contains": "trente jours"
+   }
+  ]
+ },
+ {
+  "lang": "fr",
+  "q": "Le pare-feu autorise-t-il le trafic sortant ?",
+  "expect": [
+   {
+    "path": "corpus/notes-fr/reseau.md",
+    "contains": "DNS"
+   },
+   {
+    "path": "bench/notes-ar/network-ar.md",
+    "contains": "الجدار الناري"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "كم مدة تمديد عقد صيانة الخوادم؟",
+  "expect": [
+   {
+    "path": "arabic/محضر_اجتماع_ممسوح.pdf",
+    "contains": "سنتين"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "متى الاجتماع القادم للجنة تقنية المعلومات؟",
+  "expect": [
+   {
+    "path": "arabic/محضر_اجتماع_ممسوح.pdf",
+    "contains": "الثالث من ديسمبر"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "ما رقم تحويلة الدعم الفني أثناء إيقاف البوابة؟",
+  "expect": [
+   {
+    "path": "arabic/إعلان_الصيانة.png",
+    "contains": "4455"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "كم يوماً يمكن العمل عن بعد في الأسبوع؟",
+  "expect": [
+   {
+    "path": "arabic/سياسة_العمل_عن_بعد.docx",
+    "contains": "يومين في الأسبوع"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "ما هو نموذج طلب العمل عن بعد؟",
+  "expect": [
+   {
+    "path": "arabic/سياسة_العمل_عن_بعد.docx",
+    "contains": "HR-12"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "كم تكلفة تراخيص البرمجيات المكتبية سنوياً؟",
+  "expect": [
+   {
+    "path": "arabic/ميزانية_تقنية_المعلومات_2026.xlsx",
+    "contains": "48000"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "متى موعد ترحيل البريد إلى الخادم الجديد؟",
+  "expect": [
+   {
+    "path": "arabic/خطة_ترحيل_البريد.pptx",
+    "contains": "15 مارس"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "ما هو معامل أجر العمل الإضافي؟",
+  "expect": [
+   {
+    "path": "arabic/حساب_الرواتب.py",
+    "contains": "OVERTIME_RATE"
+   }
+  ]
+ },
+ {
+  "lang": "ar",
+  "q": "كم عدد أيام الإجازة السنوية؟",
+  "expect": [
+   {
+    "path": "arabic/إعدادات_النظام.yaml",
+    "contains": "annual_days: 30"
+   }
+  ]
+ },
+ {
+  "lang": "en>ar",
+  "q": "What budget was approved for upgrading the network hardware?",
+  "expect": [
+   {
+    "path": "arabic/محضر_اجتماع_ممسوح.pdf",
+    "contains": "خمسة وسبعون"
+   }
+  ]
+ },
+ {
+  "lang": "en>ar",
+  "q": "Which vendor provides the cloud backup service?",
+  "expect": [
+   {
+    "path": "arabic/ميزانية_تقنية_المعلومات_2026.xlsx",
+    "contains": "سحابة الخليج"
+   }
+  ]
+ },
+ {
+  "lang": "en>ar",
+  "q": "How long before the email migration must the vendor be contacted?",
+  "expect": [
+   {
+    "path": "arabic/خطة_ترحيل_البريد.pptx",
+    "contains": "48 ساعة"
+   }
+  ]
+ },
+ {
+  "lang": "en>ar",
+  "q": "What is the one-time home office setup allowance?",
+  "expect": [
+   {
+    "path": "arabic/سياسة_العمل_عن_بعد.docx",
+    "contains": "1500"
+   }
+  ]
+ },
+ {
+  "lang": "fr>ar",
+  "q": "Quelle est la période de grâce avant de compter un retard ?",
+  "expect": [
+   {
+    "path": "arabic/إعدادات_النظام.yaml",
+    "contains": "grace_minutes"
+   }
+  ]
+ }
+]

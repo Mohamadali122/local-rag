@@ -1,0 +1,31 @@
+Storage runbook (file servers and NAS)
+
+Scope. This runbook covers the two file servers in the main office and the network-attached storage appliance that
+holds project archives. It does not cover database storage, which is documented with each database, or laptop
+backups, which are handled by the endpoint team. Every procedure here assumes you are logged in with your personal
+admin account, never the shared break-glass account, and that you record what you did in the operations log.
+
+Daily checks. Each morning the on-duty engineer opens the storage dashboard and checks three things: free space on
+every volume, the result of last night's replication job between the two file servers, and the health status of
+the NAS disks. Free space is shown as a percentage; anything under 20 percent is highlighted. Replication results
+are green, amber or red. Amber means the job finished with skipped files, usually files that were open, and is
+acceptable for up to three days in a row. Red means the job did not finish and must be investigated the same day.
+Disk health for the NAS comes from the appliance's own SMART summary. The disk usage alert threshold for all file
+server volumes is 85 percent; above it, the monitoring system opens a ticket automatically.
+
+Snapshots. The NAS takes read-only snapshots of every share. Snapshots are cheap because they only store changed
+blocks, but they still consume space when many files change, for example after a large photo import. Users can
+restore their own files from the previous versions tab in Windows Explorer, which reduces tickets considerably.
+The snapshot schedule was changed in May after the archive share filled up during a migration. The NAS snapshot
+schedule now runs every night at 03:30 and retains 14 snapshots, which gives two weeks of self-service restores.
+Weekly snapshots are no longer kept; the offsite backup covers longer retention.
+
+Replacing a failed disk. When the NAS reports a failed disk, order the replacement from the spare stock list, not
+from the vendor portal, because the spare stock is pre-tested. Hot-swap the disk following the vendor guide, wait
+for the rebuild to start, and note the start time in the operations log. A rebuild of the 16 TB disks takes roughly
+nineteen hours, during which performance is reduced. Do not replace a second disk while a rebuild is running unless
+the array is already degraded beyond its redundancy, in which case call the vendor support line first.
+
+Quotas. Department shares have soft quotas that warn owners by email at 90 percent of their allocation and hard
+quotas that block writes at 100 percent. Quota changes require approval from the department head and are made by
+the storage owner only. Temporary quota increases expire after 30 days unless renewed.

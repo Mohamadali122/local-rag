@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local RAG</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <strong>Local RAG</strong>
+  <nav>
+    <button data-tab="chat" class="active">Chat</button>
+    <button data-tab="search">Search</button>
+    <button data-tab="docs">Documents</button>
+    <button data-tab="status">Status</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+  <span id="pill" class="pill">checking…</span>
+</header>
+
+<main>
+  <section id="tab-chat" class="tab active">
+    <div id="messages"></div>
+    <form id="chat-form">
+      <textarea id="question" rows="2" placeholder="Ask about your files… (Enter to send, Shift+Enter for newline)" required></textarea>
+      <div class="row">
+        <select id="chat-root"><option value="">All folders</option></select>
+        <button type="submit" id="send">Ask</button>
+        <button type="button" id="reset" class="secondary">New conversation</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="tab-search" class="tab">
+    <form id="search-form" class="row">
+      <input id="sq" placeholder="Keyword, identifier, phrase or question" required>
+      <select id="smode"><option>hybrid</option><option>keyword</option><option>semantic</option></select>
+      <select id="sroot"><option value="">All folders</option></select>
+      <input id="sext" placeholder=".pdf" size="6">
+      <label class="muted"><input type="checkbox" id="srerank" checked> rerank</label>
+      <button>Search</button>
+    </form>
+    <div id="search-meta" class="muted"></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="tab-docs" class="tab">
+    <h3>Sources</h3>
+    <div id="roots"></div>
+    <div id="dropzone" class="drop">
+      <strong>Add files</strong> — drop files or folders here, or
+      <button type="button" id="up-files-btn" class="secondary">Upload files</button>
+      <button type="button" id="up-dir-btn" class="secondary">Upload a folder</button>
+      <input type="file" id="up-files" multiple hidden>
+      <input type="file" id="up-dir" webkitdirectory multiple hidden>
+      <p class="muted">Uploads are <em>copies</em> kept inside the app (folder "uploads"). Editing the original file does not update them: upload again, or use a synced folder (below).</p>
+      <div id="up-status" class="note"></div>
+    </div>
+    <details class="muted">
+      <summary>Add a folder that stays in sync with your PC</summary>
+      <p>For safety the app can only read folders you approve once, read-only. In PowerShell, from the project folder:</p>
+      <pre>.\scripts\setup\add-source.ps1 -Name work -Path "C:\Users\you\Documents\Work"</pre>
+      <p>Tip: approve one broad parent folder once, then use <strong>Choose what to index</strong> on its card to pick subfolders and files here — no restart needed.</p>
+    </details>
+    <h3>Indexed files</h3>
+    <div class="row">
+      <input id="dq" placeholder="Filter by path">
+      <select id="dstatus"><option value="">Any status</option><option>ok</option><option>error</option><option>empty</option></select>
+      <button id="rescan">Rescan now</button>
+    </div>
+    <table><thead><tr><th>Folder</th><th>Path</th><th>Status</th><th>Chunks</th><th>Indexed</th><th></th></tr></thead><tbody id="doclist"></tbody></table>
+  </section>
+
+  <section id="tab-status" class="tab">
+    <div id="dash" class="cards"></div>
+    <details><summary class="muted">Raw health JSON</summary><pre id="status"></pre></details>
+  </section>
+
+  <section id="tab-settings" class="tab">
+    <p class="muted">Tuning knobs, saved in the app database and applied immediately. Model names, endpoints, folders, the API
+      token and safety limits are set in <code>.env</code> only, by design.</p>
+    <form id="settings-form"><table><thead><tr><th>Setting</th><th>Value</th><th>.env default</th><th></th></tr></thead>
+      <tbody id="settings-rows"></tbody></table>
+      <div class="row"><button type="submit">Save</button><span id="settings-msg" class="muted"></span></div>
+    </form>
+  </section>
+</main>
+
+<dialog id="picker">
+  <div class="row"><strong id="pk-title"></strong></div>
+  <p class="muted">Tick folders or files to index. Nothing ticked = the whole folder. Unticked items are removed from the index on the next scan (your files are never changed).</p>
+  <div id="pk-tree"></div>
+  <div class="row"><span id="pk-summary" class="muted"></span>
+    <span class="spacer"></span>
+    <button type="button" id="pk-all" class="secondary">Index whole folder</button>
+    <button type="button" id="pk-cancel" class="secondary">Cancel</button>
+    <button type="button" id="pk-save">Save</button></div>
+</dialog>
+
+<dialog id="preview">
+  <div class="row"><strong id="pv-title"></strong><button id="pv-close" class="secondary">Close</button></div>
+  <div id="pv-body"></div>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

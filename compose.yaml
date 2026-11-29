@@ -1,0 +1,64 @@
+name: local-rag
+
+services:
+  rag:
+    build: { context: ., dockerfile: docker/Dockerfile, target: app }
+    image: local-rag:latest
+    pull_policy: never
+    networks: [internal]          # internal: no route to the internet or the host
+    environment:
+      LLM_BASE_URL: http://gateway:1234/v1
+      LLM_MODEL: ${LLM_MODEL:-qwen/qwen3.5-9b}
+      EMBED_MODEL: ${EMBED_MODEL:-text-embedding-qwen3-embedding-0.6b}
+      LLM_CONTEXT_TOKENS: ${LLM_CONTEXT_TOKENS:-4096}
+      LLM_MAX_ANSWER_TOKENS: ${LLM_MAX_ANSWER_TOKENS:-900}
+      LLM_EXTRA_BODY: ${LLM_EXTRA_BODY:-}
+      SCAN_INTERVAL_S: ${SCAN_INTERVAL_S:-300}
+      CHUNK_TOKENS: ${CHUNK_TOKENS:-500}
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP:-60}
+      MAX_FILE_MB: ${MAX_FILE_MB:-50}
+      MIN_DENSE_SCORE: ${MIN_DENSE_SCORE:-0.45}
+      RERANKER: ${RERANKER:-mlateon}   # needs models\mlateon (scripts/setup/get-models.ps1); "off" disables
+      RERANK_CANDIDATES: ${RERANK_CANDIDATES:-20}
+      RERANK_DOC_TOKENS: ${RERANK_DOC_TOKENS:-1024}
+      RERANK_THREADS: ${RERANK_THREADS:-2}
+      OCR_LANGS: ${OCR_LANGS:-ara+eng+fra}   # Tesseract 'best' models in the image: ara, eng, fra
+      PARSE_MAX_S: ${PARSE_MAX_S:-1800}
+    secrets: [lm_api_token]
+    volumes:
+      - ragdata:/data             # named volume: SQLite on a Windows bind mount is slow and lock-unsafe
+      - ./models:/models:ro       # reranker weights (scripts/setup/get-models.ps1); read-only, never written
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    restart: unless-stopped
+
+  gateway:
+    build: { context: docker, dockerfile: gateway.Dockerfile }
+    image: local-rag-gateway:latest
+    pull_policy: never
+    networks: [internal, egress]
+    ports: ["127.0.0.1:8765:8765"]  # loopback only; never 0.0.0.0
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    pids_limit: 64
+    depends_on: [rag]
+    restart: unless-stopped
+
+networks:
+  internal: { internal: true }
+  egress: {}
+
+volumes:
+  ragdata: {}
+
+secrets:
+  lm_api_token:
+    file: ./secrets/lm_api_token.txt

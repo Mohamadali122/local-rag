@@ -1,0 +1,6 @@
+Kubernetes networking notes
+
+Every pod gets its own IP address. The CNI plugin (we use Calico) programs routes between nodes.
+Services provide a stable virtual IP; kube-proxy implements it with iptables rules.
+NetworkPolicy objects restrict pod-to-pod traffic. Default in our clusters: deny all ingress, allow DNS egress.
+Ingress traffic enters through the NGINX ingress controller on ports 80 and 443.

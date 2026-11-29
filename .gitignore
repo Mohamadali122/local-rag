@@ -1,0 +1,17 @@
+.env
+secrets/*
+!secrets/README.md
+compose.sources.yaml
+config/sources.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+.playwright-mcp/
+scripts/verification/last-*.json
+local-rag-images.tar
+models/
+bundle/
+
+# local install notes (not published)
+docs/NEW-LAPTOP.md

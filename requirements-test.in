@@ -1,0 +1,2 @@
+# Test-only dependencies (installed in the test image stage only).
+pytest

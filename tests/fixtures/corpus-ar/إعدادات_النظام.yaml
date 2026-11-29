@@ -1,0 +1,14 @@
+# إعدادات نظام الحضور والانصراف
+attendance:
+  workday_start: "08:00"
+  grace_minutes: 15          # فترة السماح قبل احتساب التأخير
+  late_penalty: "خصم ربع ساعة عن كل تأخير يتجاوز فترة السماح"
+
+leave:
+  annual_days: 30            # الإجازة السنوية بالأيام
+  sick_days_paid: 15
+  approval: "المدير المباشر ثم الموارد البشرية"
+
+notifications:
+  channel: email
+  language: ar
